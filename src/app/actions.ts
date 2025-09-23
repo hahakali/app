@@ -5,8 +5,8 @@ import { z } from 'zod';
 import type { CategorizeVideoOutput } from '@/ai/flows/auto-video-categorization';
 
 const formSchema = z.object({
-  title: z.string().min(3, 'Title must be at least 3 characters.'),
-  description: z.string().min(10, 'Description must be at least 10 characters.'),
+  title: z.string().min(3, '标题必须至少包含 3 个字符。'),
+  description: z.string().min(10, '描述必须至少包含 10 个字符。'),
 });
 
 export type FormState = {
@@ -30,7 +30,7 @@ export async function handleCategorizeVideo(
   if (!validatedFields.success) {
     const { errors } = validatedFields.error;
     return {
-      message: 'Validation failed. Please check your input.',
+      message: '验证失败。请检查您的输入。',
       issues: errors.map(e => e.message),
     };
   }
@@ -38,13 +38,13 @@ export async function handleCategorizeVideo(
   try {
     const result = await categorizeVideo(validatedFields.data);
     return {
-      message: 'Video categorized successfully!',
+      message: '视频分类成功！',
       data: result,
     };
   } catch (error) {
     console.error(error);
     return {
-      message: 'An error occurred while categorizing the video. Please try again.',
+      message: '分类视频时发生错误。请再试一次。',
     };
   }
 }

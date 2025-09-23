@@ -19,9 +19,9 @@ export default function Paywall({ onUnlock }: PaywallProps) {
           <div className="rounded-full bg-primary/20 p-4 mb-4 border border-primary/50">
             <Lock className="h-10 w-10 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-headline text-primary-foreground">Premium Content</CardTitle>
+          <CardTitle className="text-2xl font-headline text-primary-foreground">高级内容</CardTitle>
           <CardDescription className="text-muted-foreground">
-            This video is part of our exclusive collection. Unlock it now for lifetime access.
+            该视频是我们独家收藏的一部分。立即解锁即可终身访问。
           </CardDescription>
         </CardHeader>
         <CardFooter>
@@ -31,7 +31,7 @@ export default function Paywall({ onUnlock }: PaywallProps) {
             onClick={onUnlock}
           >
             <Zap className="mr-2 h-5 w-5" />
-            Unlock Now
+            立即解锁
           </Button>
         </CardFooter>
       </Card>

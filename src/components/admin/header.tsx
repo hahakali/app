@@ -10,10 +10,10 @@ export default function AdminHeader() {
           <span className="font-headline text-foreground">SwipeStream</span>
         </Link>
         <Link href="/admin" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
-          Dashboard
+          仪表盘
         </Link>
         <Link href="/admin/categorize" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
-          Categorize Tool
+          分类工具
         </Link>
       </nav>
     </header>
