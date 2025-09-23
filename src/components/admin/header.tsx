@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Clapperboard } from 'lucide-react';
+import { LogoutButton } from './logout-button';
 
 export default function AdminHeader() {
   return (
@@ -15,6 +16,9 @@ export default function AdminHeader() {
         <Link href="/admin/videos" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
           视频管理
         </Link>
+        <div className="ml-auto">
+            <LogoutButton />
+        </div>
       </nav>
     </header>
   );

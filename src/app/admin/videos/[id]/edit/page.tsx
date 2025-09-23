@@ -1,10 +1,10 @@
 import { VideoForm } from '@/components/admin/video-form';
 import { editVideo } from '@/app/actions';
-import { videos } from '@/lib/videos';
+import { getVideoById } from '@/lib/videos';
 import { notFound } from 'next/navigation';
 
-export default function EditVideoPage({ params }: { params: { id: string } }) {
-  const video = videos.find(v => v.id === params.id);
+export default async function EditVideoPage({ params }: { params: { id: string } }) {
+  const video = await getVideoById(params.id);
 
   if (!video) {
     notFound();

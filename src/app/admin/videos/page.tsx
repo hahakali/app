@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { videosWithPosters as videos } from '@/lib/videos';
+import { getVideosWithPosters } from '@/lib/videos';
 import { PlusCircle, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -11,9 +11,12 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu"
+  import { DeleteVideoButton } from '@/components/admin/delete-video-button';
   
 
-export default function VideosPage() {
+export default async function VideosPage() {
+  const videos = await getVideosWithPosters();
+
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-8">
       <div className="flex items-center">
@@ -67,10 +70,7 @@ export default function VideosPage() {
                             编辑
                         </DropdownMenuItem>
                     </Link>
-                    <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        删除
-                    </DropdownMenuItem>
+                    <DeleteVideoButton videoId={video.id} />
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>

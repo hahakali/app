@@ -1,6 +1,8 @@
 'use server';
 
 import {z} from 'zod';
+import { getVideoById, addVideo as dbAddVideo, updateVideo as dbUpdateVideo, deleteVideo as dbDeleteVideo, getVideos } from '@/lib/videos';
+import { revalidatePath } from 'next/cache';
 
 export type FormState = {
   message: string;
@@ -15,8 +17,6 @@ const videoSchema = z.object({
 });
 
 export async function addVideo(prevState: FormState, formData: FormData): Promise<FormState> {
-  // This is a mock implementation. In a real app, you'd handle file upload
-  // and save the data to a database.
   const validatedFields = videoSchema.safeParse({
     title: formData.get('title'),
     description: formData.get('description'),
@@ -29,9 +29,12 @@ export async function addVideo(prevState: FormState, formData: FormData): Promis
       issues: validatedFields.error.flatten().fieldErrors.title,
     };
   }
-  
-  console.log('Adding video:', validatedFields.data);
-  // Here you would typically save to a database.
+
+  const newVideoData = { ...validatedFields.data, posterId: 'poster1' }; // Default poster
+  await dbAddVideo(newVideoData);
+
+  revalidatePath('/admin/videos');
+  revalidatePath('/');
   
   return { message: '视频添加成功！' };
 }
@@ -50,14 +53,33 @@ export async function editVideo(id: string, prevState: FormState, formData: Form
     };
   }
 
-  console.log(`Editing video ${id}:`, validatedFields.data);
-  // Here you would update the database.
+  const videos = await getVideos();
+  const video = videos.find(v => v.id === id);
+  if (!video) {
+    return { message: '未找到视频。' };
+  }
+
+  const updatedVideo = {
+    ...video,
+    ...validatedFields.data,
+  };
+
+  await dbUpdateVideo(id, updatedVideo);
+
+  revalidatePath('/admin/videos');
+  revalidatePath(`/admin/videos/${id}/edit`);
+  revalidatePath('/');
 
   return { message: '视频更新成功！' };
 }
 
-export async function deleteVideo(id: string): Promise<FormState> {
-    console.log(`Deleting video ${id}`);
-    // Here you would delete from the database.
-    return { message: '视频删除成功！' };
+export async function deleteVideoAction(id: string): Promise<FormState> {
+    try {
+        await dbDeleteVideo(id);
+        revalidatePath('/admin/videos');
+        revalidatePath('/');
+        return { message: '视频删除成功！' };
+    } catch (error) {
+        return { message: '删除视频失败。' };
+    }
 }
