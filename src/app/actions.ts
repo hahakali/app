@@ -1,50 +1,63 @@
 'use server';
 
-import { categorizeVideo } from '@/ai/flows/auto-video-categorization';
-import { z } from 'zod';
-import type { CategorizeVideoOutput } from '@/ai/flows/auto-video-categorization';
-
-const formSchema = z.object({
-  title: z.string().min(3, '标题必须至少包含 3 个字符。'),
-  description: z.string().min(10, '描述必须至少包含 10 个字符。'),
-});
+import {z} from 'zod';
 
 export type FormState = {
   message: string;
   fields?: Record<string, string>;
   issues?: string[];
-  data?: CategorizeVideoOutput;
 };
 
-export async function handleCategorizeVideo(
-  prevState: FormState,
-  formData: FormData
-): Promise<FormState> {
-  const rawData = {
+const videoSchema = z.object({
+  title: z.string().min(3, '标题必须至少包含 3 个字符。'),
+  description: z.string().min(10, '描述必须至少包含 10 个字符。'),
+  type: z.enum(['free', 'paid']),
+});
+
+export async function addVideo(prevState: FormState, formData: FormData): Promise<FormState> {
+  // This is a mock implementation. In a real app, you'd handle file upload
+  // and save the data to a database.
+  const validatedFields = videoSchema.safeParse({
     title: formData.get('title'),
     description: formData.get('description'),
-  };
-
-  const validatedFields = formSchema.safeParse(rawData);
+    type: formData.get('type'),
+  });
 
   if (!validatedFields.success) {
-    const { errors } = validatedFields.error;
     return {
-      message: '验证失败。请检查您的输入。',
-      issues: errors.map(e => e.message),
+      message: '验证失败。',
+      issues: validatedFields.error.flatten().fieldErrors.title,
     };
   }
   
-  try {
-    const result = await categorizeVideo(validatedFields.data);
+  console.log('Adding video:', validatedFields.data);
+  // Here you would typically save to a database.
+  
+  return { message: '视频添加成功！' };
+}
+
+export async function editVideo(id: string, prevState: FormState, formData: FormData): Promise<FormState> {
+  const validatedFields = videoSchema.safeParse({
+    title: formData.get('title'),
+    description: formData.get('description'),
+    type: formData.get('type'),
+  });
+
+  if (!validatedFields.success) {
     return {
-      message: '视频分类成功！',
-      data: result,
-    };
-  } catch (error) {
-    console.error(error);
-    return {
-      message: '分类视频时发生错误。请再试一次。',
+      message: '验证失败。',
+      issues: validatedFields.error.flatten().fieldErrors.title,
     };
   }
+
+  console.log(`Editing video ${id}:`, validatedFields.data);
+  // Here you would update the database.
+
+  return { message: '视频更新成功！' };
+}
+
+export async function deleteVideo(id: string): Promise<FormState> {
+    console.log(`Deleting video ${id}`);
+    // Here you would delete from the database.
+    return { message: '视频删除成功！' };
 }

@@ -12,8 +12,8 @@ export default function AdminHeader() {
         <Link href="/admin" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
           仪表盘
         </Link>
-        <Link href="/admin/categorize" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
-          分类工具
+        <Link href="/admin/videos" className="text-muted-foreground transition-colors hover:text-foreground font-medium">
+          视频管理
         </Link>
       </nav>
     </header>
