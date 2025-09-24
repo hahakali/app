@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  api: {
+    bodyParser: {
+      sizeLimit: '512mb',
+    },
+  },
 };
 
 export default nextConfig;

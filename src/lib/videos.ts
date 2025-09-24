@@ -4,6 +4,9 @@ import fs from 'fs/promises';
 import path from 'path';
 
 const posterMap = new Map(imageData.placeholderImages.map(p => [p.id, p.imageUrl]));
+
+// IMPORTANT: This implementation uses a local JSON file as a database.
+// For production, you should replace this with a real database like MongoDB.
 const VIDEOS_DB_PATH = path.join(process.cwd(), 'src', 'lib', 'videos.json');
 
 async function readVideosDB(): Promise<Video[]> {
@@ -21,6 +24,8 @@ async function readVideosDB(): Promise<Video[]> {
 }
 
 async function writeVideosDB(videos: Video[]): Promise<void> {
+  // IMPORTANT: This is not safe for concurrent requests in a production environment.
+  // Replace with a proper database implementation.
   await fs.writeFile(VIDEOS_DB_PATH, JSON.stringify(videos, null, 2), 'utf-8');
 }
 
@@ -46,7 +51,9 @@ export async function addVideo(videoData: Omit<Video, 'id' | 'videoSrc'>): Promi
     const newVideo: Video = {
         id: `vid${Date.now()}`,
         ...videoData,
-        videoSrc: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', // Placeholder video
+        // IMPORTANT: The video source is currently a placeholder.
+        // You need to implement file upload logic and save the actual video path here.
+        videoSrc: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', 
     };
     videos.push(newVideo);
     await writeVideosDB(videos);
