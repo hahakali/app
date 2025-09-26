@@ -42,7 +42,7 @@ export function VideoForm({ action, video, isEdit = false }: VideoFormProps) {
 
   useEffect(() => {
     if (state.message) {
-      if (state.issues) {
+      if (state.issues && state.issues.length > 0) {
         toast({
           variant: 'destructive',
           title: state.message,
@@ -52,11 +52,18 @@ export function VideoForm({ action, video, isEdit = false }: VideoFormProps) {
             </ul>
           ),
         });
-      } else {
-        toast({ title: state.message });
+      } else if (state.message.includes('失败')) {
+        toast({
+          variant: 'destructive',
+          title: '错误',
+          description: state.message
+        });
+      }
+      else {
+        toast({ title: "成功", description: state.message });
         if (state.message.includes('成功')) {
             router.push('/admin/videos');
-            router.refresh(); // to see the changes
+            router.refresh();
         }
       }
     }
@@ -75,8 +82,8 @@ export function VideoForm({ action, video, isEdit = false }: VideoFormProps) {
             {!isEdit && (
                 <div className="space-y-2">
                     <Label htmlFor="videoFile">视频文件</Label>
-                    <Input id="videoFile" name="videoFile" type="file" accept="video/*" required />
-                    <p className="text-xs text-muted-foreground">模拟上传。文件不会被实际保存。</p>
+                    <Input id="videoFile" name="videoFile" type="file" accept="video/mp4,video/webm,video/ogg" required />
+                    <p className="text-xs text-muted-foreground">最大 500MB。支持 MP4, WebM, OGG。</p>
                 </div>
             )}
             <div className="space-y-2">
